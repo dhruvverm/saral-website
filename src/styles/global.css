@@ -130,6 +130,12 @@ button { font: inherit; color: inherit; }
 
 .section--navy a, .section--forest a { color: var(--ivory); }
 
+/* …but not buttons. The rule above is (class + element) and outranks
+   `.btn`, so without this a `.btn--light` on a dark band renders ivory
+   text on an ivory face — an invisible button — and `.btn--gold` loses
+   its navy label. Buttons keep whatever their own variant set. */
+.section--navy .btn, .section--forest .btn { color: var(--btn-fg); }
+
 /* --- Rules and dividers ----------------------------------------- */
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .rule--light { border-top-color: var(--rule-light); }
