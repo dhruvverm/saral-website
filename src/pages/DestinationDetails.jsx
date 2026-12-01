@@ -17,7 +17,7 @@ import Notice from '../components/Notice'
  * One component, three compositions.
  *
  * `SECTION_ORDER` gives each country a different sequence and the
- * hero/section treatments vary by `layout`, so the seven country
+ * hero/section treatments vary by `layout`, so the country
  * pages do not read as one template with the name swapped.
  */
 const SECTION_ORDER = {

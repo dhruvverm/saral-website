@@ -1,0 +1,47 @@
+# GoDaddy zone for saralstudysolutions.com — captured 2026-12-01 21:19 IST
+# Read straight from the authoritative nameserver (ns31.domaincontrol.com).
+# Check every line of this against what Cloudflare imports before you switch nameservers.
+
+## A @
+saralstudysolutions.com.  IN A 185.199.108.153
+saralstudysolutions.com.  IN A 185.199.109.153
+saralstudysolutions.com.  IN A 185.199.110.153
+saralstudysolutions.com.  IN A 185.199.111.153
+
+## MX @
+saralstudysolutions.com.  IN MX 1 smtp.google.com.
+
+## TXT @
+saralstudysolutions.com.  IN TXT "google-site-verification=8Xo4U8q8TPdVoi7YomFm5odc8b-43PHT0G1XBxQ55zc"
+saralstudysolutions.com.  IN TXT "T1741296"
+saralstudysolutions.com.  IN TXT "v=spf1 include:dc-bdaca08905._spfm.saralstudysolutions.com ~all"
+
+## NS @
+saralstudysolutions.com.  IN NS ns31.domaincontrol.com.
+saralstudysolutions.com.  IN NS ns32.domaincontrol.com.
+
+## SOA @
+saralstudysolutions.com.  IN SOA ns31.domaincontrol.com. dns.jomax.net. 2026120106 28800 7200 604800 600
+
+## subdomains
+www.saralstudysolutions.com.  IN CNAME dhruvverm.github.io.
+www.saralstudysolutions.com.  IN CNAME dhruvverm.github.io.
+www.saralstudysolutions.com.  IN CNAME dhruvverm.github.io.
+www.saralstudysolutions.com.  IN CNAME dhruvverm.github.io.
+_dmarc.saralstudysolutions.com.  IN TXT "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.
+google._domainkey.saralstudysolutions.com.  IN TXT "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApqpi6Hcxq4mzscCEKRCrSvbAVJ1BeHnbjjUxs0Dojv88uf5CZFFySyNsTr8sA/pje9ZBNuMa8kA943kVUHK6tXgy4Nct7EKBEAMODgKNHJM3V6T/dG5kWgStIJ03QNdqlcBDtT1HZAY/G/UkMVBe3TdfT38A2alWrnjbVPcXNLAMH1bRYJ4nfz+7ruudDoLzKN4" "8KQP7wcTrWHd+RXYGOk51Dbz8gCloDLqFUlZ3+/OMtuOdx96O2BXYThE232aPnew45EIqT6+Hx6L03F7isvAb4nOxZKZtV7Hvmwc1KMXS27IaQ6gH2ze0+xRKfHVIFTUNvprXUsTrBPSOy0IBbwIDAQAB"
+dc-bdaca08905._spfm.saralstudysolutions.com.  IN TXT "v=spf1 include:_spf.google.com include:secureserver.net ~all"
+
+## found later in the GoDaddy UI (19 records total) — appended 21:25
+secureserver1._domainkey.saralstudysolutions.com.  IN CNAME s1.dkim.saralstudysolutions_com.c74.onsecureserver.net.
+secureserver1._domainkey.saralstudysolutions.com.  IN CNAME s1.dkim.saralstudysolutions_com.c74.onsecureserver.net.
+secureserver2._domainkey.saralstudysolutions.com.  IN CNAME s2.dkim.saralstudysolutions_com.c74.onsecureserver.net.
+secureserver2._domainkey.saralstudysolutions.com.  IN CNAME s2.dkim.saralstudysolutions_com.c74.onsecureserver.net.
+_acme-challenge.saralstudysolutions.com.  IN CNAME saralstudysolutions.com.a2a5947319618a50.dcv.cloudflare.com.
+_acme-challenge.saralstudysolutions.com.  IN CNAME saralstudysolutions.com.a2a5947319618a50.dcv.cloudflare.com.
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.
+_domainconnect.saralstudysolutions.com.  IN CNAME _domainconnect.gd.domaincontrol.com.

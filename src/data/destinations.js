@@ -1,7 +1,7 @@
 /**
  * Study destinations
  * ---------------------------------------------------------------
- * Editorial content for the destination index and the seven country
+ * Editorial content for the destination index and the country
  * pages.
  *
  * ⚠ ACCURACY NOTE — Immigration rules, tuition fees, financial
@@ -1108,6 +1108,473 @@ export const destinations = [
       'Visa application fee and levy',
     ],
   },
+  /* ---------------------------------------------------------- CYPRUS */
+  {
+    slug: 'cyprus',
+    name: 'Cyprus',
+    adjective: 'Cypriot',
+    region: 'Europe',
+    language: 'Greek, with most international programmes taught in English',
+    intakes: ['September', 'February'],
+    layout: 'classic',
+    accent: 'forest',
+    heroImage: images.campusModernBlock,
+    cardImage: images.campusQuad,
+    secondaryImage: images.studySpace,
+    tertiaryImage: images.accommodation,
+    summary:
+      'An English-taught route into an EU member state, with a sharp divide between accredited institutions and everything else.',
+    cardNote: 'Check accreditation first here — it decides whether the degree travels.',
+    highlights: [
+      'EU member state, but outside the Schengen Area — the residence permit does not carry Schengen travel rights',
+      'English-taught degrees are standard at the private universities and available at the public ones',
+      'Accreditation status is the single most important thing to verify before applying',
+    ],
+    intro: [
+      'Cyprus is marketed heavily and understood poorly. The genuine case for it is specific: an English-speaking academic environment inside an EU member state, at tuition and living costs well below western Europe, with programmes that run on a September and February calendar rather than a single annual intake. For students whose budget rules out the UK or Ireland but who want an EU qualification, that combination is real.',
+      'The risk is equally specific, and it is the reason this page leads with accreditation rather than with lifestyle. The island has a large private higher-education sector of very uneven quality, and the northern part of the island sits outside the Republic of Cyprus and therefore outside the EU regulatory framework entirely. Institutions there are frequently advertised to international students as though they were the same thing. They are not, and the difference shows up years later when a qualification has to be recognised by an employer, a licensing body or a university abroad.',
+    ],
+    whyStudy: [
+      {
+        title: 'An EU qualification without western European costs',
+        body:
+          'Degrees from accredited Cypriot institutions sit inside the European Higher Education Area, with ECTS credits that transfer the way any EU qualification does. Tuition and living costs are markedly lower than in the UK, Ireland or the Netherlands. That is the whole argument, and for the right student it is a strong one.',
+      },
+      {
+        title: 'English-taught programmes are the norm, not the exception',
+        body:
+          'The private universities teach most international programmes in English, and the public universities run a growing number of English-taught master’s degrees. You are not committing to learning Greek in order to study, although you will learn some living there.',
+      },
+      {
+        title: 'Two intakes a year',
+        body:
+          'A February intake alongside the September one means a missed deadline costs you a semester rather than a year. That flexibility matters more than it sounds when documents or test scores run late.',
+      },
+      {
+        title: 'Accreditation is published and checkable',
+        body:
+          'The Cyprus Agency of Quality Assurance and Accreditation in Higher Education publishes which institutions and which individual programmes are accredited. Programme-level accreditation is the part students miss — an accredited university can still run an unaccredited programme.',
+      },
+    ],
+    popularFields: [
+      { name: 'Business, accounting and finance', note: 'The largest international cohort; check whether the programme carries professional body exemptions if that matters to you.' },
+      { name: 'Computer science and information systems', note: 'Widely offered in English at both public and private institutions.' },
+      { name: 'Hospitality and tourism management', note: 'Tied to the island’s largest industry, with placement components at several institutions.' },
+      { name: 'Medicine and health sciences', note: 'Several English-taught medical programmes exist; recognition by your home licensing authority is a separate question from accreditation in Cyprus.' },
+      { name: 'Maritime and shipping management', note: 'A genuine regional specialism — Limassol is a substantial shipping centre.' },
+      { name: 'Law', note: 'Cypriot law degrees are jurisdiction-specific; confirm what conversion your home bar requires before enrolling.' },
+    ],
+    universityGuidance: {
+      intro:
+        'Shortlisting in Cyprus is an accreditation exercise first and an academic one second. We work through it in a fixed order and do not skip a step.',
+      points: [
+        'Confirm the institution is in the Republic of Cyprus, not the northern part of the island, which lies outside the Republic’s and the EU’s regulatory framework.',
+        'Check the specific programme — not only the university — against the national accreditation register.',
+        'For regulated professions such as medicine, law and engineering, confirm recognition with the licensing authority in the country where you intend to practise, before you accept an offer.',
+        'Distinguish the public universities from the private ones on how they are funded and governed, rather than on marketing.',
+        'Ask what proportion of teaching on your specific programme is actually delivered in English.',
+      ],
+    },
+    admissionRequirements: [
+      { label: 'Academic record', detail: 'Secondary school certificates for undergraduate entry, or a recognised bachelor’s degree for postgraduate entry, with transcripts.' },
+      { label: 'English proficiency', detail: 'Required for English-taught programmes; several institutions also accept their own placement test in place of an external score.' },
+      { label: 'Passport copy', detail: 'Needed at application stage because it feeds the later immigration file.' },
+      { label: 'Statement of purpose', detail: 'Requested by most postgraduate programmes, and increasingly at undergraduate level.' },
+      { label: 'Letters of recommendation', detail: 'Standard for postgraduate applications; usually two.' },
+      { label: 'Certified translations', detail: 'Documents not in English or Greek generally need certified translation, and sometimes legalisation.' },
+    ],
+    englishTests: {
+      intro:
+        'Requirements are set institution by institution and are usually lower than in the UK or Ireland. That is not a reason to treat the test casually — the immigration file reads better with a clear external score.',
+      accepted: ['IELTS Academic', 'TOEFL iBT', 'PTE Academic', 'Cambridge English qualifications', 'Institutional placement tests (institution-dependent)'],
+      note:
+        'Some institutions waive the test where previous study was in English. A waiver granted by a university does not bind the migration authority, so confirm both.',
+    },
+    costs: {
+      intro:
+        'Cyprus is one of the cheaper EU destinations, but the gap between institutions is wide and the published tuition figure is rarely the whole cost.',
+      rows: [
+        { item: 'Tuition', note: 'Differs substantially between public and private institutions, and by programme. Published on the programme page.' },
+        { item: 'Living costs', note: 'Lower than western Europe; Nicosia, Limassol and the smaller towns differ from one another.' },
+        { item: 'Proof of funds', note: 'The migration authority expects evidence that study and living costs are covered. The form and the amount are set by them.' },
+        { item: 'Health insurance', note: 'Required for the residence permit. Confirm whether the institution’s policy satisfies the requirement.' },
+        { item: 'Permit and registration fees', note: 'Entry visa, residence permit, medical tests and registration are separate line items.' },
+      ],
+      caveat:
+        'No figures are published here. Tuition is revised annually and the financial threshold for the permit is set by the migration authority on its own schedule.',
+    },
+    scholarships: {
+      intro:
+        'Funding is mostly institutional and mostly partial. Treat a scholarship as a discount on tuition rather than as a route to studying free.',
+      items: [
+        { name: 'Merit scholarships on admission', body: 'Most private universities publish an academic scholarship scale applied at the point of admission. These are the largest and most reliable awards available to international students.' },
+        { name: 'Public university awards', body: 'The state universities run their own smaller schemes, generally more competitive and more often aimed at postgraduate and research students.' },
+        { name: 'Erasmus+ mobility', body: 'Accredited Cypriot institutions participate in Erasmus+, which can fund a period of study at a partner university elsewhere in Europe once you are enrolled.' },
+        { name: 'Assistantships', body: 'Teaching and research assistantships exist at postgraduate level and are arranged with a department rather than through admissions.' },
+      ],
+    },
+    visa: {
+      name: 'student residence permit',
+      intro:
+        'Non-EU students need an entry visa before travelling and a temporary residence permit after arrival. Both are decided by the Civil Registry and Migration Department, and the institution carries part of the paperwork on your behalf.',
+      steps: [
+        { title: 'Accept an offer from an accredited institution', body: 'The acceptance letter starts the process. Accreditation status is checked by the authorities as well as by you.' },
+        { title: 'The institution files for entry clearance', body: 'Registered institutions submit the student’s file to the migration department on the applicant’s behalf. Your part is supplying accurate documents promptly.' },
+        { title: 'Collect the entry visa', body: 'Once approved, the entry visa is issued through the Cypriot diplomatic mission responsible for your country.' },
+        { title: 'Medical tests and registration after arrival', body: 'Students complete medical examinations and register with the authorities within the period specified. Missing the window creates problems that are tedious to unwind.' },
+        { title: 'Submit the residence permit application', body: 'Filed after arrival, with proof of enrolment, accommodation, funds and insurance.' },
+        { title: 'Renew each year of study', body: 'The permit is tied to continued enrolment and is renewed annually. Attendance and academic progress are part of what is assessed.' },
+      ],
+      official: {
+        label: 'Civil Registry and Migration Department, Ministry of Interior',
+        href: 'https://www.moi.gov.cy/',
+      },
+    },
+    documents: [
+      'Acceptance letter from an accredited institution in the Republic of Cyprus',
+      'Valid passport covering the intended period of study',
+      'Academic certificates and transcripts, certified and translated where required',
+      'English language evidence, where the programme requires it',
+      'Proof of financial capacity in the form the migration department specifies',
+      'Health insurance covering the period of stay',
+      'Medical test results as required after arrival',
+      'Passport photographs to the specification requested',
+      'Proof of accommodation in Cyprus',
+    ],
+    timeline: [
+      { phase: '9–7 months before', detail: 'Verify accreditation of both institution and programme. Shortlist and book an English test if one is needed.' },
+      { phase: '7–5 months before', detail: 'Apply. Collect certified translations early — they are the most common cause of delay.' },
+      { phase: '5–3 months before', detail: 'Accept the offer, pay the deposit, and hand the institution a complete document set for the entry clearance file.' },
+      { phase: '3–1 months before', detail: 'Entry visa issued through the diplomatic mission. Arrange insurance, accommodation and flights.' },
+      { phase: 'First weeks after arrival', detail: 'Medical tests, registration and the residence permit application, within the deadlines given.' },
+    ],
+    faqs: [
+      { q: 'Is a degree from Cyprus recognised internationally?', a: 'A degree from an accredited institution in the Republic of Cyprus sits inside the European Higher Education Area and is recognised accordingly. That depends entirely on accreditation, which is published and which we check at programme level, not just institution level.' },
+      { q: 'What is the difference between Cyprus and northern Cyprus?', a: 'The northern part of the island is not under the control of the Republic of Cyprus and sits outside the EU regulatory and accreditation framework. Institutions there are often advertised without that distinction being made clear. We only shortlist institutions in the Republic.' },
+      { q: 'Can I travel around Europe on a Cypriot student permit?', a: 'Cyprus is an EU member state but is not in the Schengen Area, so the residence permit does not by itself grant Schengen travel. Check the current position before planning travel — it is a frequent and expensive misunderstanding.' },
+      { q: 'Can I work while studying?', a: 'Limited employment is possible for students in certain sectors and under conditions set by the authorities, generally after a qualifying period. The rules are specific and change; confirm them with the migration department rather than with an agent.' },
+      { q: 'Is studying medicine in Cyprus a good idea?', a: 'It can be, but accreditation in Cyprus and the right to practise in your home country are two separate questions. If you intend to return home to practise, start with your own licensing authority’s requirements and work backwards from them.' },
+    ],
+    verifyBeforePublishing: [
+      'Current accreditation status of each shortlisted institution and programme',
+      'Financial threshold and documentation the migration department currently requires',
+      'Post-arrival registration and medical test deadlines',
+      'Current employment rules for student permit holders',
+    ],
+  },
+
+  /* ---------------------------------------------------------- RUSSIA */
+  {
+    slug: 'russia',
+    name: 'Russia',
+    adjective: 'Russian',
+    region: 'Europe and Asia',
+    language: 'Russian, with a limited number of English-taught programmes',
+    intakes: ['September'],
+    layout: 'wide',
+    accent: 'navy',
+    heroImage: images.campusRedBrick,
+    cardImage: images.cityNight,
+    secondaryImage: images.lectureHall,
+    tertiaryImage: images.libraryReading,
+    summary:
+      'Low tuition at long-established state universities, a government scholarship quota, and practical complications that have to be planned around rather than ignored.',
+    cardNote: 'Language of instruction and home-country recognition decide everything here.',
+    highlights: [
+      'State universities with low published tuition compared with English-speaking destinations',
+      'A government scholarship quota for international students, applied for through one official portal',
+      'Most degrees are taught in Russian, usually after a one-year preparatory year',
+    ],
+    intro: [
+      'Russia’s appeal to international students has always been cost. State universities charge a fraction of what an equivalent programme costs in western Europe or North America, and the government funds a quota of places for international students each year through a single official channel rather than through agents. For engineering and medicine in particular, that has made it a long-standing destination.',
+      'What has changed is everything around the degree. Banking, payments, flight routing and insurance have all become more complicated since 2022, and they are now a material part of planning rather than a footnote. We will not pretend otherwise: if you are considering Russia, the academic question and the logistical question need answering separately, and the second one is where most of the difficulty now sits.',
+    ],
+    whyStudy: [
+      {
+        title: 'Tuition is genuinely low',
+        body:
+          'Published fees at state universities are well below comparable programmes in English-speaking countries, and living costs outside Moscow and St Petersburg are lower again. For families for whom the UK, the US or Australia are simply out of reach, this is the reason Russia stays on the list.',
+      },
+      {
+        title: 'There is a real government scholarship quota',
+        body:
+          'The Russian government funds places for international students each year, administered centrally and applied for through one official portal. It is competitive and the deadlines are early, but it is a genuine route and it does not go through a commission-paid intermediary.',
+      },
+      {
+        title: 'Established technical and medical faculties',
+        body:
+          'Engineering, physics, mathematics and medicine are taught at institutions with long histories and substantial laboratory capacity. The academic substance in these fields is not in question — the questions are language and recognition.',
+      },
+      {
+        title: 'The preparatory year is a real foundation',
+        body:
+          'Most students take a one-year preparatory faculty course in Russian language and core subjects before the degree proper. It lengthens the commitment, but students who go through it generally cope far better than those who try to skip it.',
+      },
+    ],
+    popularFields: [
+      { name: 'Medicine and dentistry', note: 'The largest international cohort. Whether you may practise at home afterwards is governed by your own licensing authority, not by the university.' },
+      { name: 'Engineering and technology', note: 'Deep specialisms at the technical universities, usually taught in Russian beyond the first year.' },
+      { name: 'Physics, mathematics and computer science', note: 'Strong research traditions; some master’s programmes run in English.' },
+      { name: 'Aviation and aerospace', note: 'A genuine specialism, though access for international students varies by institution and programme.' },
+      { name: 'Economics and management', note: 'English-taught master’s degrees are most common in this field.' },
+      { name: 'Arts, music and performance', note: 'Conservatoires and academies with competitive, audition-based entry.' },
+    ],
+    universityGuidance: {
+      intro:
+        'Two questions decide a Russian shortlist before academic fit is even discussed: what language the degree is actually taught in, and whether the qualification will be recognised where you intend to use it.',
+      points: [
+        'Establish the language of instruction for every year of the programme, not just the first. "English-taught" sometimes applies only to part of a degree.',
+        'If you intend to practise a regulated profession at home, start with that regulator’s rules — for Indian students in medicine, the National Medical Commission’s requirements — and shortlist only what satisfies them.',
+        'Prefer institutions with an established international office and a published preparatory faculty.',
+        'Confirm the university appears in the official list of institutions authorised to admit international students.',
+        'Plan payments, insurance and travel routing at shortlist stage, not after admission — these are now the harder part.',
+      ],
+    },
+    admissionRequirements: [
+      { label: 'Academic record', detail: 'Secondary certificates with subject marks for undergraduate entry; a recognised degree with transcripts for postgraduate entry.' },
+      { label: 'Document legalisation', detail: 'Certificates generally need apostille or consular legalisation, plus notarised translation into Russian. This takes longer than students expect.' },
+      { label: 'Recognition of prior qualification', detail: 'Some institutions require formal recognition of your previous certificate before enrolment.' },
+      { label: 'Entrance examination or interview', detail: 'Common for competitive faculties, sometimes conducted online.' },
+      { label: 'Medical certificates', detail: 'A general medical certificate and an HIV test certificate are standard parts of the file.' },
+      { label: 'Passport and photographs', detail: 'Passport validity needs to comfortably exceed the intended period of study.' },
+    ],
+    englishTests: {
+      intro:
+        'For the minority of programmes taught in English an external score is usually required. For the majority taught in Russian, the relevant test is a Russian language one, normally taken after the preparatory year.',
+      accepted: ['IELTS Academic', 'TOEFL iBT', 'Institutional English assessment (for English-taught programmes)', 'TORFL / ТРКИ (Russian, after the preparatory faculty)'],
+      note:
+        'Do not assume an English score removes the need for Russian. Clinical placements, laboratory work and daily life are conducted in Russian even on some programmes advertised as English-taught.',
+    },
+    costs: {
+      intro:
+        'Tuition is the straightforward part. The costs that catch students out are the ones around it — legalisation, the preparatory year, insurance and the practicalities of moving money.',
+      rows: [
+        { item: 'Tuition', note: 'Set per programme by each university and published on its site. Low by international standards.' },
+        { item: 'Preparatory year', note: 'A separate year with its own fee, required for most Russian-taught degrees.' },
+        { item: 'Living costs and accommodation', note: 'University hostels are the usual option and are inexpensive; Moscow and St Petersburg cost considerably more than regional cities.' },
+        { item: 'Medical insurance', note: 'Compulsory for the duration of study and required for visa registration.' },
+        { item: 'Legalisation, translation and visa fees', note: 'Apostille, notarised translation, invitation processing and the visa itself are all separate.' },
+        { item: 'Transferring money', note: 'International payment routes have become materially more difficult. Confirm with the university how fees can actually be paid before committing.' },
+      ],
+      caveat:
+        'Exchange rates and payment channels have moved sharply in recent years. Any figure quoted to you should be confirmed directly with the university in writing.',
+    },
+    scholarships: {
+      intro:
+        'The dominant scheme is the state quota. Institutional discounts exist but are smaller and less systematic than in most destinations.',
+      items: [
+        { name: 'Russian Government Scholarship (quota places)', body: 'A set number of funded places allocated to international students each year, covering tuition and providing a stipend. Applications go through the official state portal and open well before the academic year; competition is real and the deadlines are early.' },
+        { name: 'University discounts', body: 'Individual institutions offer reductions for strong academic records, usually modest and decided case by case.' },
+        { name: 'Preparatory faculty funding', body: 'Quota places can include the preparatory year. Self-funded students should budget for it separately.' },
+        { name: 'Research stipends', body: 'Available at postgraduate level, arranged through the department and typically tied to a supervisor’s project.' },
+      ],
+    },
+    visa: {
+      name: 'student visa',
+      intro:
+        'A Russian study visa is built on an official invitation obtained by the university on your behalf. It is issued initially for a limited period and extended inside the country, and registration after arrival is a legal obligation with a short deadline.',
+      steps: [
+        { title: 'Secure admission or a quota place', body: 'Either directly with the university or through the state scholarship portal. Both produce the admission document the invitation is based on.' },
+        { title: 'The university obtains the official invitation', body: 'Issued by the migration authorities at the university’s request. This step takes weeks, not days, and cannot be rushed from outside.' },
+        { title: 'Apply at the Russian consulate', body: 'With the invitation, passport, admission letter, medical certificates including the HIV test, and photographs.' },
+        { title: 'Enter within the visa’s validity', body: 'The initial entry visa is short-dated. Travel plans have to fit inside it.' },
+        { title: 'Register after arrival', body: 'Migration registration is completed within the statutory period, usually through the university if you live in a hostel. Missing it carries penalties.' },
+        { title: 'Extend annually', body: 'The visa is extended from inside Russia for each subsequent year, against continued enrolment.' },
+      ],
+      official: {
+        label: 'Russia.Study — official admission portal for international students',
+        href: 'https://russia.study/',
+      },
+    },
+    documents: [
+      'Admission letter or quota allocation from the receiving university',
+      'Official invitation issued by the migration authorities',
+      'Valid passport with sufficient remaining validity',
+      'Academic certificates with apostille or consular legalisation and notarised translation',
+      'Medical certificate and HIV test certificate',
+      'Medical insurance valid in Russia',
+      'Passport photographs to consular specification',
+      'Proof of payment of tuition or evidence of the quota place',
+      'Completed visa application form',
+    ],
+    timeline: [
+      { phase: '12–10 months before', detail: 'For quota places, watch the official portal — applications open early and close long before the academic year.' },
+      { phase: '10–8 months before', detail: 'Start legalisation and translation of certificates. This is the step that most often runs late.' },
+      { phase: '8–5 months before', detail: 'Apply to universities, sit any entrance examination, and confirm the language of instruction in writing.' },
+      { phase: '5–3 months before', detail: 'Accept the place; the university begins the invitation process. Arrange medical certificates and insurance.' },
+      { phase: '2–1 months before', detail: 'Consular visa application, then travel booked to fall inside the visa’s validity. Register within the deadline after arrival.' },
+    ],
+    faqs: [
+      { q: 'Can I study in Russia entirely in English?', a: 'Some programmes are, particularly at master’s level, but far fewer than advertising suggests, and the English portion sometimes covers only part of the degree. Get the language of instruction for every year confirmed in writing by the university before you accept.' },
+      { q: 'Will an Indian student be able to practise medicine at home afterwards?', a: 'That is decided by the National Medical Commission in India, not by the Russian university. Their requirements cover the structure of the course, the language of instruction and a screening examination. Check them first and shortlist only what satisfies them.' },
+      { q: 'What is the preparatory faculty?', a: 'A one-year course in Russian language and the core subjects of your intended degree, taken before the degree begins. It is standard for Russian-taught programmes and it is the difference between coping and struggling in the first year proper.' },
+      { q: 'Is it still practical to study in Russia right now?', a: 'Students continue to enrol and complete degrees, but payments, banking, flights and insurance are all harder than they were, and conditions change. We will go through the current practicalities honestly with you, and we will say so if we think the logistics do not work for your situation.' },
+      { q: 'How do I apply for the government scholarship?', a: 'Through the official state portal, directly. Nobody needs to be paid to submit that application for you, and anyone claiming to guarantee a quota place should be treated with suspicion.' },
+    ],
+    verifyBeforePublishing: [
+      'Current opening and closing dates for the government quota applications',
+      'Language of instruction on each shortlisted programme',
+      'Home-country recognition rules for medical and other regulated degrees',
+      'Current visa, registration and medical certificate requirements',
+      'Workable routes for paying tuition from the student’s country',
+    ],
+  },
+
+  /* ------------------------------------------------------- SINGAPORE */
+  {
+    slug: 'singapore',
+    name: 'Singapore',
+    adjective: 'Singaporean',
+    region: 'Asia',
+    language: 'English',
+    intakes: ['August', 'January'],
+    layout: 'editorial',
+    accent: 'navy',
+    heroImage: images.campusGlass,
+    cardImage: images.campusSculptural,
+    secondaryImage: images.studentsLaptops,
+    tertiaryImage: images.studyTogether,
+    summary:
+      'English-medium teaching at a small number of highly selective universities, with a tuition subsidy that comes attached to a work commitment.',
+    cardNote: 'The Tuition Grant is a contract, not a discount — read it before accepting.',
+    highlights: [
+      'English is the language of instruction throughout the education system',
+      'The autonomous universities are small in number and genuinely selective',
+      'The government Tuition Grant reduces fees in exchange for a binding work obligation',
+    ],
+    intro: [
+      'Singapore runs a deliberately compact higher education system. A handful of autonomous universities take the bulk of degree students, and entry to them is competitive by design rather than by accident — places are limited and the applicant pool is strong across the region. Teaching is in English from the outset, which removes the language barrier that complicates several other Asian destinations.',
+      'The feature that makes Singapore structurally unusual is the Tuition Grant. The government subsidises a substantial part of tuition for international students who sign an undertaking to work for a Singapore-registered employer for a set period after graduating. It is a serious reduction in the cost of the degree and a serious commitment in return. Students who treat it as a straightforward discount tend to discover the obligation at the wrong moment.',
+    ],
+    whyStudy: [
+      {
+        title: 'The whole system runs in English',
+        body:
+          'Instruction, administration, workplaces and daily life are conducted in English. For students weighing Asian destinations against English-speaking ones, this removes the usual trade-off between cost, proximity and language.',
+      },
+      {
+        title: 'The Tuition Grant materially changes the cost',
+        body:
+          'The subsidy applies to international students who accept the accompanying service obligation. Calculate the degree both ways — with the grant and its commitment, and without it at full fees — before deciding which you are actually signing up for.',
+      },
+      {
+        title: 'Small sector, high selectivity',
+        body:
+          'There are few autonomous universities and they admit carefully. A realistic application strategy means knowing where your record actually sits rather than applying hopefully to all of them.',
+      },
+      {
+        title: 'Private institutions are regulated, but separately',
+        body:
+          'Private education institutions operate under a distinct regulatory regime with its own quality certification. They are a legitimate route for some students, but they are not interchangeable with the autonomous universities and should not be presented as such.',
+      },
+    ],
+    popularFields: [
+      { name: 'Computer science and artificial intelligence', note: 'Heavily subscribed and among the most competitive admissions in the system.' },
+      { name: 'Business, finance and accountancy', note: 'Tied closely to Singapore’s role as a regional financial centre, with strong internship structures.' },
+      { name: 'Engineering', note: 'Broad provision across the technical universities, including design-led and industry-embedded formats.' },
+      { name: 'Life sciences and biomedical research', note: 'Substantial public research investment and well-equipped facilities.' },
+      { name: 'Architecture and design', note: 'Portfolio-based entry; strong links to practice in the region.' },
+      { name: 'Hospitality and tourism management', note: 'Offered mainly through the private and polytechnic sector rather than the autonomous universities.' },
+    ],
+    universityGuidance: {
+      intro:
+        'A Singapore shortlist is short by necessity. The work is in being honest about selectivity and clear about which regulatory category each institution sits in.',
+      points: [
+        'Separate the autonomous universities from the private education institutions at the outset — they differ in funding, governance and how qualifications are perceived.',
+        'For a private institution, check its quality certification status and which overseas university actually awards the degree.',
+        'Assess your record honestly against published entry profiles before building a list around one aspiration.',
+        'Decide on the Tuition Grant before you apply, because the obligation shapes your plans for the three years after graduation.',
+        'Check the intake calendar — August is the main intake and January is narrower.',
+      ],
+    },
+    admissionRequirements: [
+      { label: 'Academic record', detail: 'Strong results in a recognised school-leaving qualification for undergraduate entry; a good bachelor’s degree for postgraduate entry.' },
+      { label: 'Standardised tests', detail: 'Some programmes and applicant profiles require SAT, GRE or GMAT. Requirements are set per programme.' },
+      { label: 'English proficiency', detail: 'Required unless previous study was in English, and the exemption rules are specific to each university.' },
+      { label: 'Personal statement and essays', detail: 'Used substantively in selection, particularly where places are tight.' },
+      { label: 'Portfolio or interview', detail: 'For design, architecture and some scholarship or specialised admissions tracks.' },
+      { label: 'References', detail: 'Standard for postgraduate applications and for competitive undergraduate programmes.' },
+    ],
+    englishTests: {
+      intro:
+        'Requirements are set by each university and tend to be firm. Where your schooling was in English, an exemption may apply, but it is granted by the institution rather than assumed by the applicant.',
+      accepted: ['IELTS Academic', 'TOEFL iBT', 'C1 Advanced and other Cambridge qualifications', 'Recognised school-leaving English qualifications (institution-dependent)'],
+      note:
+        'Scores feed admission decisions rather than the Student’s Pass directly, but the pass depends on the admission, so the test still sits on the critical path.',
+    },
+    costs: {
+      intro:
+        'Singapore is an expensive city with a subsidy scheme attached to its universities. Those two facts pull in opposite directions and need to be budgeted separately.',
+      rows: [
+        { item: 'Tuition before subsidy', note: 'Published per programme. This is the figure that applies if you decline the Tuition Grant.' },
+        { item: 'Tuition after the Tuition Grant', note: 'Substantially lower, and conditional on signing the accompanying service obligation.' },
+        { item: 'Living costs', note: 'Among the higher costs in Asia. Accommodation is the largest variable, and on-campus housing is limited.' },
+        { item: 'Health insurance and medical', note: 'Required by the institution; the scheme and cost are set by each university.' },
+        { item: 'Student’s Pass and application fees', note: 'Processing and issuance fees are charged by the immigration authority.' },
+      ],
+      caveat:
+        'Figures are not published here. Tuition, the subsidy and the pass fees are each revised on their own schedules by different bodies.',
+    },
+    scholarships: {
+      intro:
+        'Funding divides into the broad subsidy that most international students consider, and a much smaller set of genuinely competitive scholarships.',
+      items: [
+        { name: 'MOE Tuition Grant', body: 'The main mechanism reducing tuition for international students, in exchange for an undertaking to work for a Singapore-registered employer for a defined period after graduation. Read the undertaking in full — it is a contract with real consequences.' },
+        { name: 'University scholarships', body: 'Each autonomous university runs its own competitive awards, some covering tuition and living costs. Deadlines are usually earlier than general admission deadlines.' },
+        { name: 'Research scholarships', body: 'The standard funding route for doctoral study, typically covering fees and a monthly stipend, and arranged with a research group.' },
+        { name: 'Industry and agency awards', body: 'Funded by public agencies and companies, often with their own service commitments attached. Treat the conditions as the main thing to compare, not the headline value.' },
+      ],
+    },
+    visa: {
+      name: 'Student’s Pass',
+      intro:
+        'A Student’s Pass is applied for through the immigration authority’s online system by the institution once you have been admitted. You do not file it yourself, which makes responding quickly to your university the main thing within your control.',
+      steps: [
+        { title: 'Receive an offer and accept it', body: 'Admission comes first; the pass is built on it and cannot be started beforehand.' },
+        { title: 'The institution registers the application', body: 'Your university submits the Student’s Pass application through the immigration authority’s system within the window it specifies.' },
+        { title: 'Complete your part of the application online', body: 'You supply personal details, documents and photographs through the portal and pay the processing fee.' },
+        { title: 'Receive In-Principle Approval', body: 'The approval letter permits travel to Singapore and is usually needed at the border.' },
+        { title: 'Complete formalities after arrival', body: 'Medical examination where required, then attendance at the immigration authority to have the pass issued and collected.' },
+        { title: 'Keep the pass tied to enrolment', body: 'The pass depends on continued full-time study at the sponsoring institution. Changing institution or course means a new application, not an amendment.' },
+      ],
+      official: {
+        label: 'Immigration & Checkpoints Authority of Singapore',
+        href: 'https://www.ica.gov.sg/',
+      },
+    },
+    documents: [
+      'Offer of admission from the sponsoring institution',
+      'Valid passport covering the intended period of study',
+      'Academic transcripts and certificates',
+      'English language evidence or an institutional exemption',
+      'Passport photographs to the specification required',
+      'Proof of financial capacity where requested',
+      'Medical examination report, where required',
+      'Signed Tuition Grant undertaking, if the grant is accepted',
+      'In-Principle Approval letter for travel',
+    ],
+    timeline: [
+      { phase: '12–10 months before', detail: 'Check entry profiles honestly and note scholarship deadlines, which fall earlier than admission deadlines.' },
+      { phase: '10–8 months before', detail: 'Sit any standardised and English tests. Draft essays properly — they carry weight where places are scarce.' },
+      { phase: '8–6 months before', detail: 'Submit applications. Decide your position on the Tuition Grant before you accept anything.' },
+      { phase: '5–3 months before', detail: 'Accept the offer and complete your part of the Student’s Pass application promptly when the institution opens it.' },
+      { phase: '2–1 months before', detail: 'In-Principle Approval, accommodation, insurance and flights. Complete the post-arrival formalities on the dates given.' },
+    ],
+    faqs: [
+      { q: 'What exactly is the Tuition Grant?', a: 'A government subsidy that reduces tuition for international students who sign an undertaking to work for a Singapore-registered company for a set period after graduating. It is a real reduction and a real obligation. We go through the undertaking line by line with students before they sign it.' },
+      { q: 'Can I decline the Tuition Grant?', a: 'Yes, and some students should. You then pay the unsubsidised fee and carry no work obligation. Which is better depends on what you intend to do after graduating, so it is a decision to make deliberately rather than by default.' },
+      { q: 'Are private colleges in Singapore worth considering?', a: 'They can be, for some students and some fields. They are regulated separately from the autonomous universities, with their own quality certification, and the degree is often awarded by an overseas partner university. Check both of those facts before enrolling.' },
+      { q: 'Can I work while studying?', a: 'Work rights for Student’s Pass holders are restricted and depend on the institution and the time of year. Confirm the current conditions with the immigration authority rather than assuming rules from another country apply.' },
+      { q: 'How competitive is admission really?', a: 'Genuinely competitive at the autonomous universities — the sector is small and the regional applicant pool is strong. We will tell you plainly where your record stands rather than encouraging an application that has no realistic chance.' },
+    ],
+    verifyBeforePublishing: [
+      'Current Tuition Grant terms and the length of the service obligation',
+      'Student’s Pass application windows and current fees',
+      'Work conditions attached to the Student’s Pass',
+      'Quality certification status of any private institution shortlisted',
+    ],
+  },
+
 ]
 
 /** Lookup by slug. */

@@ -21,6 +21,7 @@ export const aboutIntro = {
     'International education advice has an incentive problem. A consultancy paid on placement has a reason to recommend the institution that pays, to say yes when the honest answer is not yet, and to imply influence over decisions that belong to admissions committees and visa officers. Students usually cannot tell the difference until much later.',
     'We built this practice around removing those incentives where we can and disclosing them where we cannot. Where a commercial relationship with an institution exists, you are told at the point that institution is recommended. Our fees do not depend on which university you choose or on whether you receive a scholarship.',
     'The rest is method. We assess your record as it is rather than as you would like it to be, map destinations against your field and budget rather than against reputation, and prepare applications and visa files against the official requirements that actually apply — not against a template from three years ago.',
+    'The practice is registered as Saral Study Solution LLP, incorporated on 8 April 2020.',
   ],
   image: images.counselling,
   secondaryImage: images.adviserDesk,

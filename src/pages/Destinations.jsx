@@ -9,7 +9,7 @@ import Figure from '../components/Figure'
 import Reveal from '../components/Reveal'
 import ConsultationCTA from '../components/ConsultationCTA'
 import Notice from '../components/Notice'
-import { ordinal } from '../utils/format'
+import { ordinal, numberWord, NumberWord } from '../utils/format'
 
 const trail = [{ label: 'Home', to: '/' }, { label: 'Study destinations' }]
 
@@ -35,7 +35,7 @@ export default function Destinations() {
     <>
       <PageHero
         kicker="Study destinations"
-        title="Seven destinations, and the structural differences that actually matter"
+        title={`${NumberWord(destinations.length)} destinations, and the structural differences that actually matter`}
         lead="Programme length, how the system is governed, when the academic year starts and what the visa process asks of you. These differ far more than the marketing does."
         trail={trail}
       />
@@ -128,7 +128,7 @@ export default function Destinations() {
       <ConsultationCTA
         image={images.counselling}
         kicker="Not sure which fits"
-        heading="Narrowing seven down to two"
+        heading={`Narrowing ${numberWord(destinations.length)} down to two`}
         body="Most students arrive with a country already in mind. Sometimes that instinct is right. A counselling session tests it against your record, your budget and what you want to do afterwards."
       />
     </>

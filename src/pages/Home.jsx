@@ -9,6 +9,7 @@ import { destinations } from '../data/destinations'
 import { sortedPosts } from '../data/blogPosts'
 import { brand } from '../config/brand'
 import { useSeo, organisationSchema } from '../utils/seo'
+import { numberWord, NumberWord } from '../utils/format'
 import Figure from '../components/Figure'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
@@ -61,8 +62,8 @@ export default function Home() {
               </h1>
               <p className="lead hero__lead">
                 We counsel students through course and university selection, applications,
-                scholarships and student visas — across seven destinations, working from the
-                official requirements that actually apply.
+                scholarships and student visas — across {numberWord(destinations.length)} destinations,
+                working from the official requirements that actually apply.
               </p>
               <div className="btn-row hero__actions">
                 <Link to="/book-consultation" className="btn btn--gold">
@@ -165,7 +166,7 @@ export default function Home() {
         <div className="container">
           <SectionHead
             kicker="Study destinations"
-            title="Seven destinations, compared on what actually differs"
+            title={`${NumberWord(destinations.length)} destinations, compared on what actually differs`}
             body="Programme length, how the system is governed, when the academic year begins and what the visa process asks of you. Reputation is the least useful way to choose between them."
             action={
               <Link to="/destinations" className="arrow-link">

@@ -19,7 +19,9 @@ export const brand = {
   /** Strapline under the wordmark — matches the logo artwork. */
   logoSub: 'Study Abroad & Visa Services',
   tagline: 'Study abroad counselling and student visa services for students applying to universities overseas.',
-  foundedYear: null, // e.g. 2014 — shown in the footer and About page once set
+  foundedYear: 2020,
+  /** LLP registration date, shown in the footer. */
+  registeredOn: '2020-04-08',
   isPlaceholderBrand: false,
 
   /** Canonical origin. Used for canonical tags, Open Graph and the sitemap. */
@@ -96,6 +98,9 @@ export const brand = {
     'ireland',
     'germany',
     'new-zealand',
+    'cyprus',
+    'russia',
+    'singapore',
   ],
 }
 

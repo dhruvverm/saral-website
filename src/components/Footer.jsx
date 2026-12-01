@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone, Clock } from 'lucide-react'
 import { footerColumns, legalNav } from '../data/navigation'
+import { formatDate } from '../utils/format'
 import {
   brand,
   hasPhone,
@@ -77,7 +78,9 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {year} {brand.legalName}. {brand.isPlaceholderBrand && <span className="footer__flag">Placeholder brand — replace before launch.</span>}
+            © {year} {brand.legalName}.
+            {brand.registeredOn && <> Registered {formatDate(brand.registeredOn)}.</>}
+            {brand.isPlaceholderBrand && <span className="footer__flag">Placeholder brand — replace before launch.</span>}
           </p>
 
           <ul className="footer__legal">
