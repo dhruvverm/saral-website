@@ -12,6 +12,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  overflow-x: clip;
 }
 
 body {
@@ -24,7 +25,17 @@ body {
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* `overflow-x: hidden` on the body alone is not dependable. The value
+     propagates to the viewport, which Safari in particular honours
+     inconsistently, so a stray wide element could still be dragged
+     sideways on a phone even though desktop Chrome looked clean.
+     `clip` applies here and on the root element and, unlike `hidden`,
+     does not turn the element into a scroll container — so the sticky
+     header keeps working. `hidden` stays first as the fallback for
+     browsers without `clip`. */
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {

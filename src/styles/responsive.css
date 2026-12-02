@@ -74,3 +74,25 @@ img, table, pre, figure { max-width: 100%; }
   .footer__legal a,
   .footer__social a { display: inline-block; padding-block: 6px; }
 }
+
+/* --- Data tables on a phone -----------------------------------------------
+   Two-column tables fit a phone comfortably, so below 640px they drop the
+   520px floor and size to the screen instead of scrolling sideways. Wider
+   reference tables keep the floor and keep scrolling: squeezing four
+   columns into 320px breaks words mid-syllable and is worse to read than
+   a sideways swipe. `:has()` picks them apart by column count, so a table
+   is treated on its own merits rather than by where it happens to sit. */
+@media (max-width: 640px) {
+  .data-table:not(:has(thead th:nth-child(3))) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .data-table:not(:has(thead th:nth-child(3))) th,
+  .data-table:not(:has(thead th:nth-child(3))) td {
+    padding-right: var(--space-3);
+    overflow-wrap: break-word;
+  }
+  .data-table:not(:has(thead th:nth-child(3))) td:last-child { padding-right: 0; }
+}
