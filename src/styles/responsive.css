@@ -96,3 +96,67 @@ img, table, pre, figure { max-width: 100%; }
   }
   .data-table:not(:has(thead th:nth-child(3))) td:last-child { padding-right: 0; }
 }
+
+/* --- Wide tables become cards on a phone ----------------------------------
+   Three- and four-column tables cannot fit a phone: forcing them breaks
+   words mid-syllable, and leaving them to scroll sideways is the last
+   thing on the site that moves horizontally. Below 640px each row becomes
+   a card, with every cell labelled from the column heading it belongs to
+   (the `data-label` attributes in the markup).
+
+   `display: block` strips the implicit table roles, so the markup carries
+   explicit ARIA roles to put them back — see the tables themselves. */
+@media (max-width: 640px) {
+  .data-table:has(thead th:nth-child(3)) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .data-table:has(thead th:nth-child(3)) thead { display: none; }
+  .data-table:has(thead th:nth-child(3)) tbody { display: block; }
+  .data-table:has(thead th:nth-child(3)) tr {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: var(--space-5);
+    margin-bottom: var(--space-4);
+  }
+  .data-table:has(thead th:nth-child(3)) th[scope='row'],
+  .data-table:has(thead th:nth-child(3)) td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .data-table:has(thead th:nth-child(3)) th[scope='row'] {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: var(--space-4);
+  }
+  .data-table:has(thead th:nth-child(3)) td + td,
+  .data-table:has(thead th:nth-child(3)) th[scope='row'] + td { margin-top: var(--space-3); }
+  .data-table:has(thead th:nth-child(3)) td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--fs-micro);
+    letter-spacing: var(--tracking-kicker);
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+  /* The profile link cell has no heading worth repeating. */
+  .data-table:has(thead th:nth-child(3)) td.uni-preview__action { margin-top: var(--space-4); }
+  /* A table-caption inside a block-level table collapses to a sliver, so
+     it becomes a block too. */
+  .data-table:has(thead th:nth-child(3)) caption {
+    display: block;
+    width: 100%;
+    padding-top: var(--space-3);
+  }
+  /* Nothing scrolls any more, so the bleed and the scroll container go. */
+  .table-scroll:has(.data-table thead th:nth-child(3)) {
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

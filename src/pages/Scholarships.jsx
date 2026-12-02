@@ -76,22 +76,22 @@ export default function Scholarships() {
             body="The terminology matters. A scholarship, a fellowship, an assistantship and a tuition waiver are different things, and only one of them involves work."
           />
           <Reveal className="table-scroll">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Award type</th>
-                  <th scope="col">Assessed on</th>
-                  <th scope="col">What it is</th>
-                  <th scope="col">Mostly at</th>
+            <table role="table" className="data-table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Award type</th>
+                  <th role="columnheader" scope="col">Assessed on</th>
+                  <th role="columnheader" scope="col">What it is</th>
+                  <th role="columnheader" scope="col">Mostly at</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {scholarshipTypes.map((t) => (
-                  <tr key={t.name}>
-                    <th scope="row">{t.name}</th>
-                    <td>{t.basis}</td>
-                    <td>{t.body}</td>
-                    <td>{t.appliesTo}</td>
+                  <tr role="row" key={t.name}>
+                    <th role="rowheader" scope="row">{t.name}</th>
+                    <td role="cell" data-label="Assessed on">{t.basis}</td>
+                    <td role="cell" data-label="What it is">{t.body}</td>
+                    <td role="cell" data-label="Mostly at">{t.appliesTo}</td>
                   </tr>
                 ))}
               </tbody>

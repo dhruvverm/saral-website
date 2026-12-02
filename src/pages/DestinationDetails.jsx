@@ -151,27 +151,27 @@ export default function DestinationDetails() {
 
           {countryUniversities.length > 0 && (
             <Reveal className="table-scroll country-unis">
-              <table className="data-table">
+              <table role="table" className="data-table">
                 <caption>
                   Reference information only. We claim no affiliation with, endorsement by or
                   representation of any institution listed. Confirm programmes and entry
                   requirements on each institution&rsquo;s own website.
                 </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Institution</th>
-                    <th scope="col">Location</th>
-                    <th scope="col">Setting</th>
-                    <th scope="col"><span className="visually-hidden">Profile</span></th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Institution</th>
+                    <th role="columnheader" scope="col">Location</th>
+                    <th role="columnheader" scope="col">Setting</th>
+                    <th role="columnheader" scope="col"><span className="visually-hidden">Profile</span></th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                   {countryUniversities.map((u) => (
-                    <tr key={u.slug}>
-                      <th scope="row">{u.name}</th>
-                      <td>{u.city}</td>
-                      <td>{u.setting}</td>
-                      <td className="uni-preview__action">
+                    <tr role="row" key={u.slug}>
+                      <th role="rowheader" scope="row">{u.name}</th>
+                      <td role="cell" data-label="Location">{u.city}</td>
+                      <td role="cell" data-label="Setting">{u.setting}</td>
+                      <td role="cell" className="uni-preview__action">
                         <Link to={`/universities/${u.slug}`} className="arrow-link">
                           Profile
                           <ArrowUpRight size={14} aria-hidden="true" />

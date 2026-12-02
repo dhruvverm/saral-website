@@ -171,22 +171,22 @@ export default function StudentVisa() {
             body="Every destination below links to the government body that sets the rules and assesses the application. Where our guidance and theirs differ, theirs is correct."
           />
           <Reveal className="table-scroll">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Destination</th>
-                  <th scope="col">Visa route</th>
-                  <th scope="col">Official authority</th>
+            <table role="table" className="data-table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Destination</th>
+                  <th role="columnheader" scope="col">Visa route</th>
+                  <th role="columnheader" scope="col">Official authority</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {officialResources.map((r) => (
-                  <tr key={r.slug}>
-                    <th scope="row">
+                  <tr role="row" key={r.slug}>
+                    <th role="rowheader" scope="row">
                       <Link to={`/destinations/${r.slug}`}>{r.country}</Link>
                     </th>
-                    <td>{r.visaName}</td>
-                    <td>
+                    <td role="cell" data-label="Visa route">{r.visaName}</td>
+                    <td role="cell" data-label="Official authority">
                       <a className="arrow-link" href={r.href} target="_blank" rel="noreferrer noopener">
                         {r.label}
                         <ExternalLink size={13} aria-hidden="true" />
