@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Check, FileSearch, Compass, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight, ArrowUpRight, Check, FileSearch, Compass, ShieldCheck,
+  GraduationCap, Building2, Users, TrendingUp,
+} from 'lucide-react'
 import { images } from '../data/images'
 import { serviceIndex } from '../data/services'
 import { approach } from '../data/company'
 import { faqGroups } from '../data/faqs'
 import { universities } from '../data/universities'
 import { destinations } from '../data/destinations'
+import { visaServices } from '../data/visaServices'
 import { sortedPosts } from '../data/blogPosts'
 import { brand } from '../config/brand'
 import { useSeo, organisationSchema } from '../utils/seo'
 import { numberWord, NumberWord } from '../utils/format'
 import Figure from '../components/Figure'
+import Globe from '../components/Globe'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import ProcessSteps from '../components/ProcessSteps'
@@ -28,6 +33,8 @@ const assurances = [
   { icon: FileSearch, title: 'Checked against official sources', body: 'Visa and funding guidance is taken from the authority that sets the rules, with the link given to you.' },
   { icon: ShieldCheck, title: 'No guaranteed outcomes', body: 'Admission and visa decisions belong to universities and governments. We will not pretend otherwise.' },
 ]
+
+const VISA_ICONS = { GraduationCap, Building2, Users, TrendingUp }
 
 export default function Home() {
   const featuredUniversities = universities.filter((u) =>
@@ -78,13 +85,7 @@ export default function Home() {
           </div>
 
           <Reveal delay={0.1} className="hero__media">
-            <Figure
-              image={images.campusQuad}
-              ratio="4 / 5"
-              priority
-              width={1400}
-              sizes="(max-width: 980px) 100vw, 46vw"
-            />
+            <Globe />
           </Reveal>
         </div>
 
@@ -157,6 +158,41 @@ export default function Home() {
                 </Reveal>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------- Visa services */}
+      <section className="section section--ivory-warm">
+        <div className="container">
+          <SectionHead
+            kicker="Visa services"
+            title="The routes people ask us about most"
+            body="Each one is a different body of rules with its own evidence, its own thresholds and its own reasons for refusal. We tell you which one fits before any paperwork starts."
+          />
+
+          <ul className="visa-grid">
+            {visaServices.map((v, i) => {
+              const Icon = VISA_ICONS[v.icon]
+              return (
+                <Reveal as="li" key={v.key} delay={0.05 * i} className="visa-card">
+                  {Icon && <Icon size={24} aria-hidden="true" className="visa-card__icon" />}
+                  <h3>{v.name}</h3>
+                  <p>{v.summary}</p>
+                  <Link to={v.to} className="arrow-link visa-card__link">
+                    {v.cta}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                </Reveal>
+              )
+            })}
+          </ul>
+
+          <div className="visa-grid__footer">
+            <Link to="/services" className="btn btn--ghost">
+              See all services
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
