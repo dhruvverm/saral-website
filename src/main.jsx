@@ -1,5 +1,5 @@
 import React from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 
@@ -9,7 +9,12 @@ import './styles/components.css'
 import './styles/pages.css'
 import './styles/responsive.css'
 
-createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root')
+
+/* The build prerenders every route, so in production there is already
+   markup here to adopt. Falls back to a plain client render when there
+   is not — the dev server, for instance. */
+const app = (
   <React.StrictMode>
     {/* `basename` comes from the Vite base, so the app works both at a
         domain root and under a sub-path such as a project's github.io path.
@@ -21,5 +26,11 @@ createRoot(document.getElementById('root')).render(
     >
       <App />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app)
+} else {
+  createRoot(container).render(app)
+}

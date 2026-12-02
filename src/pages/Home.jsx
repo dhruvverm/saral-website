@@ -51,7 +51,7 @@ export default function Home() {
   useSeo({
     title: 'Study Abroad Counselling & Student Visa Guidance',
     description:
-      'Independent study abroad counselling, university applications and student visa guidance for students planning to study in Canada, the UK, Australia, the USA, Ireland, Germany and New Zealand.',
+      'Independent study abroad counselling, university applications and student visa guidance across ten destinations, including Canada, the UK, Australia and Singapore.',
     path: '/',
     jsonLd: organisationSchema(),
   })

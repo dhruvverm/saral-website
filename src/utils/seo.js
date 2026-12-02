@@ -15,6 +15,28 @@ import { brand } from '../config/brand'
 
 const MANAGED = 'data-managed'
 
+/* ---------------- Prerender collection --------------------------
+   During the build the pages are rendered in Node, where there is no
+   document and effects never run. The hook body still runs, so it
+   hands its options to this collector and scripts/prerender.mjs
+   writes them into the static HTML. One source of truth: the tags a
+   crawler reads are built from the same call the browser uses. */
+
+const isServer = typeof document === 'undefined'
+let collected = null
+
+/** Called by the prerenderer before rendering a route. */
+export function beginSeoCollection() {
+  collected = {}
+}
+
+/** Called by the prerenderer afterwards; returns what the page asked for. */
+export function takeSeoCollection() {
+  const out = collected
+  collected = null
+  return out
+}
+
 function upsertMeta(attr, key, content) {
   if (!content) return null
   let el = document.head.querySelector(`meta[${attr}="${key}"]`)
@@ -52,6 +74,11 @@ function upsertLink(rel, href) {
  * @param {boolean} [options.noIndex]    Adds a robots noindex directive.
  */
 export function useSeo({ title, description, path, image, type = 'website', jsonLd, noIndex = false }) {
+  /* Not a hook call, so it does not affect hook order. */
+  if (isServer && collected) {
+    collected.seo = { title, description, path, image, type, jsonLd, noIndex }
+  }
+
   useEffect(() => {
     const fullTitle = title ? `${title} — ${brand.name}` : brand.name
     document.title = fullTitle
@@ -73,6 +100,12 @@ export function useSeo({ title, description, path, image, type = 'website', json
       upsertMeta('name', 'twitter:image', image)
     }
     upsertMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow')
+
+    /* Prerendered structured data is marked data-managed="seo" too, so
+       clear it first or hydration leaves two of everything. */
+    document.head
+      .querySelectorAll(`script[type="application/ld+json"][${MANAGED}="seo"]`)
+      .forEach((el) => el.remove())
 
     let scripts = []
     if (jsonLd) {
@@ -103,9 +136,13 @@ export function organisationSchema() {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: brand.name,
+    legalName: brand.legalName,
     description: brand.tagline,
     url: brand.siteUrl,
+    logo: `${brand.siteUrl.replace(/\/$/, '')}/icon-512.png`,
+    image: `${brand.siteUrl.replace(/\/$/, '')}/og-image.jpg`,
   }
+  if (brand.foundedYear) schema.foundingDate = String(brand.foundedYear)
   if (!brand.contact.email.isPlaceholder) schema.email = brand.contact.email.value
   if (!brand.contact.phone.isPlaceholder) schema.telephone = brand.contact.phone.value
   if (!brand.contact.office.isPlaceholder) {

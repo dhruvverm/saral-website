@@ -22,7 +22,7 @@ export default function Scholarships() {
   useSeo({
     title: 'Scholarships and funding',
     description:
-      'How scholarships for international students actually work — types of award, eligibility, application tips, required documents and the national schemes worth knowing about.',
+      'How scholarships for international students work — types of award, who is eligible, what to prepare, and the national schemes worth knowing about.',
     path: '/scholarships',
     jsonLd: breadcrumbSchema(trail),
   })

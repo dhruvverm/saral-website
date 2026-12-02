@@ -46,7 +46,7 @@ export default function DestinationDetails() {
 
   useSeo({
     title: `Study in ${d.name}`,
-    description: `Studying in ${d.name}: universities and courses, admission and English requirements, costs, scholarships, the ${d.visa.name.toLowerCase()} process and an application timeline.`,
+    description: `Studying in ${d.name}: universities, admission and English requirements, costs, scholarships and the ${d.visa.name.toLowerCase()} process.`,
     path: `/destinations/${d.slug}`,
     image: imageSrc(d.heroImage, 1200),
     jsonLd: [breadcrumbSchema(trail), faqSchema(d.faqs)],

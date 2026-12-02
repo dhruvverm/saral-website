@@ -26,7 +26,7 @@ export default function UniversityDetails() {
 
   useSeo({
     title: uni.name,
-    description: `${uni.name} in ${uni.city} — subject areas, degree levels and how to approach an application, with a link to the institution's own admissions information.`,
+    description: `${uni.name} in ${uni.city} — subject areas, degree levels and how to approach an application.`,
     path: `/universities/${uni.slug}`,
     jsonLd: breadcrumbSchema(trail),
   })

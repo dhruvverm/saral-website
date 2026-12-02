@@ -23,9 +23,9 @@ const trail = [{ label: 'Home', to: '/' }, { label: 'Student visa guidance' }]
 
 export default function StudentVisa() {
   useSeo({
-    title: 'Student visa guidance',
+    title: 'Student visa process, documents and requirements',
     description:
-      'How student visa applications work: the general process, document preparation, financial evidence, interview preparation, common mistakes, and links to the official immigration authority for each destination.',
+      'How a student visa application works: the process stage by stage, the documents and financial evidence required, and common reasons for refusal.',
     path: '/student-visa',
     jsonLd: breadcrumbSchema(trail),
   })

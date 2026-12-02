@@ -49,6 +49,12 @@ function Block({ block }) {
   }
 }
 
+/** Search results show roughly 160 characters; cut on a word, not mid-word. */
+function clampDescription(text, limit = 158) {
+  if (text.length <= limit) return text
+  return `${text.slice(0, text.lastIndexOf(' ', limit))}…`
+}
+
 export default function BlogDetails() {
   const { slug } = useParams()
   const post = getPost(slug)
@@ -74,7 +80,7 @@ export default function BlogDetails() {
 
   useSeo({
     title: post.title,
-    description: post.excerpt,
+    description: clampDescription(post.excerpt),
     path,
     type: 'article',
     image: imageSrc(post.image, 1200),

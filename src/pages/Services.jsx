@@ -17,7 +17,7 @@ export default function Services() {
   useSeo({
     title: 'Services',
     description:
-      'Study abroad counselling, university and course selection, application assistance, visa guidance, scholarships, IELTS and PTE guidance, financial documentation and pre-departure support.',
+      'Counselling, university and course selection, applications, student visa guidance, scholarships, IELTS and PTE preparation and pre-departure support.',
     path: '/services',
     jsonLd: breadcrumbSchema(trail),
   })
