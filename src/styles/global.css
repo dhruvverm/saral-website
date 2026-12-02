@@ -379,7 +379,10 @@ button { font: inherit; color: inherit; }
   border-bottom-color: var(--rule-strong);
 }
 .data-table td:last-child, .data-table th:last-child { padding-right: 0; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* min-width:0 lets this shrink when it is a grid or flex child; without it
+   the default min-width:auto sizes it to the table and the page overflows
+   instead of the table scrolling inside. */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0; }
 
 /* --- Tags --------------------------------------------------------- */
 .tag {
@@ -391,7 +394,11 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.04em;
   color: var(--ink-muted);
   background: var(--white);
-  white-space: nowrap;
+  /* Short tags sit on one line because flex sizes them to content; a long
+     one wraps rather than becoming an unbreakable box wider than the
+     phone viewport, which used to drag the whole page sideways. */
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .tag--gold { border-color: rgba(197, 164, 109, 0.5); background: rgba(197, 164, 109, 0.12); color: var(--gold-deep); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }

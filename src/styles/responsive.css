@@ -47,3 +47,30 @@ img, table, pre, figure { max-width: 100%; }
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; color: #555; }
   .figure { break-inside: avoid; }
 }
+
+/* --- Touch targets --------------------------------------------------------
+   Footer and inline links are sized for a mouse. On a touch screen a 15px
+   tall link is a miss waiting to happen, so the hit area is padded out
+   without moving the text: the gap between items absorbs the extra height. */
+@media (max-width: 760px) {
+  .footer__column ul { gap: 2px; }
+  .footer__column a,
+  .footer__legal a,
+  .footer__social a {
+    display: inline-block;
+    padding-block: 9px;
+  }
+  .footer__legal,
+  .footer__social { gap: var(--space-4); }
+  .footer__contact a { display: inline-flex; padding-block: 6px; }
+  .arrow-link { padding-block: 6px; }
+  .tag { padding: 6px 10px; }
+}
+
+/* Coarse pointers get the same treatment on a tablet, where the layout is
+   wide but the input is still a finger. */
+@media (pointer: coarse) and (min-width: 761px) {
+  .footer__column a,
+  .footer__legal a,
+  .footer__social a { display: inline-block; padding-block: 6px; }
+}
