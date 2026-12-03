@@ -13,6 +13,7 @@ import {
   activeSocial,
 } from '../config/brand'
 import Logo from './Logo'
+import SocialIcon from './SocialIcon'
 
 export default function Footer() {
   const social = activeSocial()
@@ -95,8 +96,15 @@ export default function Footer() {
             <ul className="footer__social">
               {social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer noopener">
-                    {s.label}
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${brand.shortName} on ${s.label}`}
+                    title={s.label}
+                  >
+                    <SocialIcon name={s.icon} />
+                    <span className="visually-hidden">{s.label}</span>
                   </a>
                 </li>
               ))}

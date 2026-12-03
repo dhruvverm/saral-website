@@ -61,11 +61,18 @@ consultancy:
    `https://saralstudysolutions.com/sitemap.xml`, and read the coverage
    report. A `google-site-verification` TXT record already exists on the
    domain.
-4. **Backlinks.** Other sites linking here. Slow, and the hardest part.
-5. **Published content on a schedule.** The nine articles are a start, not
+4. **A Facebook page username.** The profile is linked from a
+   `/people/…/pfbid…/` URL, which is what the supplied share link
+   resolved to. Facebook rotates those identifiers, so set a username
+   on the page (`facebook.com/yourname`) and the link in
+   `src/config/brand.js` can become short and permanent. The same URL
+   is published as a `sameAs` entry in the structured data, which is
+   how a search engine ties the site and the profiles to one entity.
+5. **Backlinks.** Other sites linking here. Slow, and the hardest part.
+6. **Published content on a schedule.** The nine articles are a start, not
    a library. Pages answering the questions students actually type will
    outrank pages that do not exist.
-6. **Real reviews**, which feed both the map pack and conversion.
+7. **Real reviews**, which feed both the map pack and conversion.
 
 ## An honest note on "rank number one"
 

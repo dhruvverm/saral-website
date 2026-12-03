@@ -1,0 +1,1 @@
+import{f as r}from"./vendor-eIMulSa-.js";import{L as i}from"./LegalPage--FWYHvJe.js";import"./router-CVBbLPUT.js";import"./index-Bcy639sF.js";import"./motion-DajQRR-V.js";import"./PageHero-XFLzxIs5.js";import"./Breadcrumbs-JiO7SwUf.js";function f(){return r.jsx(i,{slug:"disclaimer"})}export{f as default};

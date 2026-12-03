@@ -59,11 +59,35 @@ export const brand = {
     },
   },
 
+  /**
+   * Social profiles. `icon` names the brand glyph in
+   * src/components/SocialIcon.jsx. These also become the `sameAs`
+   * entries in the organisation's structured data, which is how a
+   * search engine ties the site and the profiles to one entity — so
+   * only put a URL here that genuinely belongs to the practice.
+   */
   social: [
-    { label: 'Instagram', href: '', isPlaceholder: true },
-    { label: 'LinkedIn', href: '', isPlaceholder: true },
-    { label: 'YouTube', href: '', isPlaceholder: true },
-    { label: 'Facebook', href: '', isPlaceholder: true },
+    {
+      label: 'Instagram',
+      icon: 'instagram',
+      href: 'https://www.instagram.com/saralstudysolutions/',
+      isPlaceholder: false,
+    },
+    {
+      label: 'Facebook',
+      icon: 'facebook',
+      /* Resolved from the share link that was supplied. A page username
+         would be shorter and steadier — see SEO.md. */
+      href: 'https://www.facebook.com/people/Saral-Study/pfbid02Ax5BqEER8pU9i8AXMzCH1JWFrfwjgHWqq5gpqnPYSvyE81VwHkfdP88wNsaFbDFol/',
+      isPlaceholder: false,
+    },
+    {
+      label: 'YouTube',
+      icon: 'youtube',
+      href: 'https://www.youtube.com/@ravipanchal-q9z',
+      isPlaceholder: false,
+    },
+    { label: 'LinkedIn', icon: 'linkedin', href: '', isPlaceholder: true },
   ],
 
   /**
