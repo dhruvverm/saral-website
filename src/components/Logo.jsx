@@ -14,8 +14,8 @@ export default function Logo({ tone = 'dark', compact = false }) {
         src={logoMark}
         alt=""
         aria-hidden="true"
-        width="40"
-        height="40"
+        width="46"
+        height="46"
         decoding="async"
       />
       <span className="logo__text">
