@@ -690,6 +690,18 @@
   height: 80%;
   display: block;
   border-radius: 50%;
+  cursor: grab;
+  /* Sideways drags rotate the globe; up and down still scroll the page,
+     which matters when it fills most of a phone screen. */
+  touch-action: pan-y;
+  /* A drag across the hero should not start selecting the headline. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.globe__canvas.is-grabbing { cursor: grabbing; }
+.globe__canvas:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
 /* --- Visa service cards --------------------------------------------------- */

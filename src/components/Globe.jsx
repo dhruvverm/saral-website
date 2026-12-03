@@ -17,6 +17,11 @@ import { isLand } from '../data/landMask'
  * the destination data rather than hard-coded, so adding a country
  * puts it on the globe. Arcs run from India to each of them.
  *
+ * It can be rotated by hand: drag with a mouse or a finger, or focus
+ * it and use the arrow keys. A flick carries momentum before the
+ * drift resumes. On touch only horizontal drags are taken, so the
+ * page still scrolls normally under a finger.
+ *
  * Respects prefers-reduced-motion by rendering a single static
  * frame, and stops animating when scrolled out of view.
  */
@@ -41,7 +46,11 @@ const ORIGIN = [20.6, 78.9]
 const GOLD = [197, 164, 109]
 const DOT_COUNT = 7000 // before the land filter removes roughly two thirds
 const DEPTH_BUCKETS = 6
-const SPIN = 0.035 // radians per second
+const SPIN = 0.035 // radians per second of the idle drift
+const DRAG_PER_PX = 0.006 // radians of rotation per pixel dragged
+const MAX_TILT = 1.0 // about 57°, so the poles never swing past the view
+const MAX_FLING = 6 // rad/s, so a hard flick cannot blur the globe
+const KEY_STEP = 0.18
 
 const toRadians = (deg) => (deg * Math.PI) / 180
 
@@ -90,11 +99,21 @@ function graticule() {
   return lines
 }
 
+/** Rotation about the polar axis — longitude. */
 const spin = ([x, y, z], angle) => {
   const c = Math.cos(angle)
   const s = Math.sin(angle)
   return [x * c - z * s, y, x * s + z * c]
 }
+
+/** Rotation about the horizontal axis — tips the poles toward the viewer. */
+const tiltBy = ([x, y, z], angle) => {
+  const c = Math.cos(angle)
+  const s = Math.sin(angle)
+  return [x, y * c - z * s, y * s + z * c]
+}
+
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 
 export default function Globe({ className = '' }) {
   const canvasRef = useRef(null)
@@ -132,9 +151,11 @@ export default function Globe({ className = '' }) {
 
     const gold = (alpha) => `rgba(${GOLD[0]}, ${GOLD[1]}, ${GOLD[2]}, ${alpha})`
 
-    const draw = (angle, t) => {
+    const draw = (angle, t, tilt) => {
       const cx = width / 2
       const cy = height / 2
+      /* Every point goes through the same pair of rotations. */
+      const place = (p) => tiltBy(spin(p, angle), tilt)
       ctx.clearRect(0, 0, width, height)
 
       /* The sphere itself — a dark face so the gold reads against it. */
@@ -158,7 +179,7 @@ export default function Globe({ className = '' }) {
         let depth = 0
         ctx.beginPath()
         for (let i = 0; i < line.length; i += 1) {
-          const [x, y, z] = spin(line[i], angle)
+          const [x, y, z] = place(line[i])
           if (z <= 0.02) {
             if (drawing) {
               ctx.strokeStyle = gold(0.04 + depth * 0.1)
@@ -187,7 +208,7 @@ export default function Globe({ className = '' }) {
          into buckets so each bucket is a single path and a single fill. */
       const buckets = Array.from({ length: DEPTH_BUCKETS }, () => [])
       for (let i = 0; i < dots.length; i += 1) {
-        const [x, y, z] = spin(dots[i], angle)
+        const [x, y, z] = place(dots[i])
         if (z <= 0.02) continue
         const b = Math.min(DEPTH_BUCKETS - 1, Math.floor(z * DEPTH_BUCKETS))
         buckets[b].push(cx + x * radius, cy - y * radius)
@@ -207,10 +228,10 @@ export default function Globe({ className = '' }) {
       }
 
       /* Routes from India to each destination we advise on. */
-      const o = spin(origin, angle)
+      const o = place(origin)
       const oPoint = [cx + o[0] * radius, cy - o[1] * radius]
       markers.forEach((marker, i) => {
-        const m = spin(marker, angle)
+        const m = place(marker)
         if (m[2] <= 0.05 || o[2] <= 0.05) return
         const mPoint = [cx + m[0] * radius, cy - m[1] * radius]
         const midX = (oPoint[0] + mPoint[0]) / 2
@@ -239,7 +260,7 @@ export default function Globe({ className = '' }) {
 
       /* Destination markers, drawn over the routes. */
       markers.forEach((marker) => {
-        const [x, y, z] = spin(marker, angle)
+        const [x, y, z] = place(marker)
         if (z <= 0.02) return
         const px = cx + x * radius
         const py = cy - y * radius
@@ -261,20 +282,37 @@ export default function Globe({ className = '' }) {
       ctx.stroke()
     }
 
+    /* ---- State the viewer can change ---------------------------- */
+    let angle = 0
+    let tilt = 0
+    let fling = 0 // extra angular velocity from a flick, decays away
+    let elapsed = 0
+    let dragging = false
+
     let frame = 0
-    let start = 0
+    let previous = 0
     let running = false
 
+    const render = () => draw(angle, elapsed, tilt)
+
     const loop = (now) => {
-      if (!start) start = now
-      const t = (now - start) / 1000
-      draw(t * SPIN, t)
+      const dt = previous ? Math.min(0.05, (now - previous) / 1000) : 0
+      previous = now
+      elapsed += dt
+      if (!dragging) {
+        angle += (SPIN + fling) * dt
+        /* Exponential decay, framerate independent. */
+        fling *= Math.pow(0.12, dt)
+        if (Math.abs(fling) < 0.001) fling = 0
+      }
+      render()
       frame = requestAnimationFrame(loop)
     }
 
     const startLoop = () => {
       if (running || reduced) return
       running = true
+      previous = 0
       frame = requestAnimationFrame(loop)
     }
     const stopLoop = () => {
@@ -282,8 +320,84 @@ export default function Globe({ className = '' }) {
       cancelAnimationFrame(frame)
     }
 
+    /* ---- Drag to rotate ------------------------------------------
+       Pointer events cover mouse, touch and pen with one path. The
+       canvas sets touch-action: pan-y, so a vertical swipe still
+       scrolls the page and only sideways movement reaches us — which
+       is also why tilt is a mouse and keyboard affordance rather than
+       a touch one. */
+    let lastX = 0
+    let lastY = 0
+    let lastMove = 0
+
+    const onPointerDown = (event) => {
+      if (!event.isPrimary) return
+      dragging = true
+      fling = 0
+      lastX = event.clientX
+      lastY = event.clientY
+      lastMove = event.timeStamp
+      /* Capture keeps the drag alive past the edge of the canvas. It
+         throws on a pointer id the browser does not know, which costs
+         nothing to tolerate. */
+      try {
+        canvas.setPointerCapture(event.pointerId)
+      } catch {
+        /* carry on without capture */
+      }
+      canvas.classList.add('is-grabbing')
+    }
+
+    const onPointerMove = (event) => {
+      if (!dragging) return
+      const dx = event.clientX - lastX
+      const dy = event.clientY - lastY
+      angle += dx * DRAG_PER_PX
+      tilt = clamp(tilt - dy * DRAG_PER_PX, -MAX_TILT, MAX_TILT)
+
+      const dt = (event.timeStamp - lastMove) / 1000
+      if (dt > 0) fling = clamp((dx * DRAG_PER_PX) / dt, -MAX_FLING, MAX_FLING)
+
+      lastX = event.clientX
+      lastY = event.clientY
+      lastMove = event.timeStamp
+      if (!running) render() // reduced motion: no loop, so paint each move
+    }
+
+    const endDrag = (event) => {
+      if (!dragging) return
+      dragging = false
+      try {
+        canvas.releasePointerCapture(event.pointerId)
+      } catch {
+        /* nothing to release */
+      }
+      canvas.classList.remove('is-grabbing')
+      /* A flick that ended a moment ago should not still carry speed. */
+      if (event.timeStamp - lastMove > 120) fling = 0
+      if (reduced) fling = 0
+    }
+
+    const onKeyDown = (event) => {
+      const step = event.shiftKey ? KEY_STEP * 3 : KEY_STEP
+      if (event.key === 'ArrowLeft') angle -= step
+      else if (event.key === 'ArrowRight') angle += step
+      else if (event.key === 'ArrowUp') tilt = clamp(tilt + step, -MAX_TILT, MAX_TILT)
+      else if (event.key === 'ArrowDown') tilt = clamp(tilt - step, -MAX_TILT, MAX_TILT)
+      else return
+      event.preventDefault() // these keys scroll the page otherwise
+      fling = 0
+      if (!running) render()
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown)
+    canvas.addEventListener('pointermove', onPointerMove)
+    canvas.addEventListener('pointerup', endDrag)
+    canvas.addEventListener('pointercancel', endDrag)
+    canvas.addEventListener('keydown', onKeyDown)
+
     resize()
-    draw(0, 0)
+    render()
 
     const observer = new IntersectionObserver(
       ([entry]) => (entry.isIntersecting ? startLoop() : stopLoop()),
@@ -293,7 +407,7 @@ export default function Globe({ className = '' }) {
 
     const onResize = () => {
       resize()
-      if (reduced || !running) draw(0, 0)
+      if (reduced || !running) render()
     }
     window.addEventListener('resize', onResize)
 
@@ -301,6 +415,11 @@ export default function Globe({ className = '' }) {
       observer.disconnect()
       stopLoop()
       window.removeEventListener('resize', onResize)
+      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerup', endDrag)
+      canvas.removeEventListener('pointercancel', endDrag)
+      canvas.removeEventListener('keydown', onKeyDown)
     }
   }, [])
 
@@ -310,7 +429,8 @@ export default function Globe({ className = '' }) {
         ref={canvasRef}
         className="globe__canvas"
         role="img"
-        aria-label={`A slowly rotating globe marking the ${destinations.length} countries we advise on, with routes drawn from India`}
+        tabIndex={0}
+        aria-label={`A globe marking the ${destinations.length} countries we advise on, with routes drawn from India. Drag it, or use the arrow keys, to rotate.`}
       />
     </div>
   )
